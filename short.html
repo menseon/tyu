@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>키가 작다고 놀린다 | 민선이 놀리기 포트폴리오 📏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="site-logo">MINSEON ROAST 🦆</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">홈</a></li>
+                    <li class="active"><a href="short.html">1. 키</a></li>
+                    <li><a href="lips.html">2. 입술</a></li>
+                    <li><a href="duck.html">3. 오리</a></li>
+                    <li><a href="pororo.html">4. 뽀로로</a></li>
+                    <li><a href="fool.html">5. 바보</a></li>
+                    <li><a href="minigame.html">미니게임</a></li>
+                    <li><a href="#" onclick="checkAdminPassword(); return false;" title="관리자">⚙️</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-title">
+            <h2>01. 키가 작다고 놀린다</h2>
+            <p>소리 소문 없이 지나간 성장기의 아픔, 과학적인 비교로 파헤칩니다.</p>
+        </div>
+
+        <section class="glass-card">
+            <div class="feature-container">
+                <div class="feature-visual">
+                    <div class="height-sim-box">
+                        <div class="ruler-container" id="rulerContainer">
+                            <!-- Visual marks -->
+                            <div class="ruler-mark major" style="bottom: 83.3%" data-val="150"></div>
+                            <div class="ruler-mark" style="bottom: 77.7%"></div>
+                            <div class="ruler-mark" style="bottom: 72.2%"></div>
+                            <div class="ruler-mark" style="bottom: 66.6%"></div>
+                            <div class="ruler-mark" style="bottom: 61.1%"></div>
+                            <div class="ruler-mark major" style="bottom: 55.5%" data-val="100"></div>
+                            <div class="ruler-mark" style="bottom: 50.0%"></div>
+                            <div class="ruler-mark" style="bottom: 44.4%"></div>
+                            <div class="ruler-mark" style="bottom: 38.8%"></div>
+                            <div class="ruler-mark" style="bottom: 33.3%"></div>
+                            <div class="ruler-mark major" style="bottom: 27.7%" data-val="50"></div>
+                            <div class="ruler-mark" style="bottom: 22.2%"></div>
+                            <div class="ruler-mark" style="bottom: 16.6%"></div>
+                            <div class="ruler-mark" style="bottom: 11.1%"></div>
+                            <div class="ruler-mark" style="bottom: 5.5%"></div>
+                            
+                            <!-- Minseon Avatar -->
+                            <div class="avatar-minseon" id="minseonAvatar">
+                                <span class="avatar-face">🤪</span>
+                                <span>민선</span>
+                            </div>
+
+                            <!-- Compare Object -->
+                            <div class="compare-obj" id="compareObj">
+                                <div>🎒</div>
+                                <div>초딩가방</div>
+                            </div>
+                        </div>
+
+                        <div class="slider-container">
+                            <input type="range" id="heightSlider" min="90" max="180" value="135">
+                        </div>
+                        
+                        <div class="height-text">현재 가상 키: <span id="heightVal">135</span> cm</div>
+                        <div class="height-warning" id="heightWarning"></div>
+                    </div>
+                </div>
+
+                <div class="feature-info">
+                    <h3>성장판 조기 퇴근설</h3>
+                    <p>민선이의 키가 작은 이유는 사실 중력 연구를 돕기 위함이라는 설이 유력합니다. 지면과 매우 가깝기 때문에 다음과 같은 장점이 존재합니다.</p>
+                    <ul class="fact-list">
+                        <li>돈을 떨어뜨렸을 때 누구보다 빠르게 줍기가 가능합니다.</li>
+                        <li>공기 저항이 적어서 바람 부는 날에도 쉽게 날아가지 않습니다. (아마도)</li>
+                        <li>싱크대 맨 윗칸은 존재 자체를 모르고 살 수 있어 미니멀리즘 실천에 최적화되어 있습니다.</li>
+                        <li>키즈카페 요금 감면을 노려볼 만한 독보적인 피지컬을 자랑합니다.</li>
+                    </ul>
+                    <div>
+                        <a href="lips.html" class="btn btn-primary" id="btn-next-lips">다음: 입술 놀리러 가기</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 민선이 놀리기 위원회. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

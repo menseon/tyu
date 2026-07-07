@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미니게임 : 킹받는 민선 카드 뽑기 | 민선이 놀리기 포트폴리오 🎰</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="canvas-confetti"></canvas>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="site-logo">MINSEON ROAST 🦆</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">홈</a></li>
+                    <li><a href="short.html">1. 키</a></li>
+                    <li><a href="lips.html">2. 입술</a></li>
+                    <li><a href="duck.html">3. 오리</a></li>
+                    <li><a href="pororo.html">4. 뽀로로</a></li>
+                    <li><a href="fool.html">5. 바보</a></li>
+                    <li class="active"><a href="minigame.html">미니게임</a></li>
+                    <li><a href="#" onclick="checkAdminPassword(); return false;" title="관리자">⚙️</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-title">
+            <h2>🎰 킹받는 민선 카드 뽑기</h2>
+            <p>민선이의 흑역사와 킹받는 진실들이 담긴 80장의 한정판 카드를 뽑아보세요!</p>
+        </div>
+
+        <section class="glass-card">
+            <div class="gacha-layout">
+                <!-- Left: Gacha Stage -->
+                <div class="gacha-machine-panel">
+                    <div class="gacha-stage" id="gachaStage">
+                        <!-- Idle state -->
+                        <div class="machine-idle" id="machine-idle">
+                            <div class="icon">🎰</div>
+                            <p>뽑기 버튼을 눌러 킹받는 카드를 획득하세요!</p>
+                        </div>
+                        
+                        <!-- Drawing card state (hidden initially) -->
+                        <div class="gacha-card-container" id="card-container">
+                            <div class="gacha-card-inner" id="card-inner">
+                                <!-- Card Front: Back of the card (spinning animation) -->
+                                <div class="gacha-card-front">
+                                    <div class="card-pattern">🔮</div>
+                                    <h4 style="margin-top: 1rem; font-family: var(--font-outfit);">MINSEON CARD</h4>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">터치하여 즉시 오픈</p>
+                                </div>
+                                <!-- Card Back: Front of the card (shows details after flipped) -->
+                                <div class="gacha-card-back" id="card-back">
+                                    <!-- Rendered dynamically in script.js -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 10x Draw Results state (hidden initially) -->
+                        <div class="multi-card-results" id="multi-card-results" style="display: none; width: 100%; height: 100%; padding: 1.5rem; overflow-y: auto;">
+                            <h4 style="text-align: center; margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;">🎁 10회 연속 뽑기 결과</h4>
+                            <div class="results-grid" id="results-grid"></div>
+                            <div style="text-align: center; margin-top: 1.5rem;">
+                                <button class="btn btn-outline" id="btn-close-results" style="padding: 0.5rem 2rem; font-size: 0.9rem;">확인</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gacha-controls">
+                        <button class="btn btn-primary" id="btn-draw-1">1회 뽑기</button>
+                        <button class="btn btn-accent" id="btn-draw-10">10회 연속 뽑기</button>
+                    </div>
+                </div>
+
+                <!-- Right: Stats & Odds -->
+                <div class="gacha-stats-panel">
+                    <div class="stats-card">
+                        <h4>📊 뽑기 통계</h4>
+                        <div class="stat-row" style="font-size: 1.1rem; font-weight: bold; border-bottom: 1px dashed var(--border-color); padding-bottom: 0.8rem; margin-bottom: 1rem;">
+                            <span>총 뽑기 횟수</span>
+                            <span class="highlight" id="draw-count-val">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>👑 <span class="stat-badge" style="background: #ffd700; color: #000;">GOAT</span> 등급 획득</span>
+                            <span class="stat-val" id="count-GOAT">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>🌌 <span class="stat-badge" style="background: #ff007f; color: #fff;">SUR</span> 등급 획득</span>
+                            <span class="stat-val" id="count-SUR">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>🔮 <span class="stat-badge" style="background: #e53e3e; color: #fff;">UR</span> 등급 획득</span>
+                            <span class="stat-val" id="count-UR">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>🔥 <span class="stat-badge" style="background: #ed8936; color: #fff;">SSR</span> 등급 획득</span>
+                            <span class="stat-val" id="count-SSR">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>⭐ <span class="stat-badge" style="background: #d69e2e; color: #fff;">SR</span> 등급 획득</span>
+                            <span class="stat-val" id="count-SR">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>🤡 <span class="stat-badge" style="background: #6b46c1; color: #fff;">RR</span> 등급 획득</span>
+                            <span class="stat-val" id="count-RR">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>🎭 <span class="stat-badge" style="background: #3182ce; color: #fff;">R</span> 등급 획득</span>
+                            <span class="stat-val" id="count-R">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>🦶 <span class="stat-badge" style="background: #718096; color: #fff;">C</span> 등급 획득</span>
+                            <span class="stat-val" id="count-C">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-card">
+                        <h4>⚖️ 등급 수량 & 확률 공시</h4>
+                        <div class="stat-row">
+                            <span class="stat-badge" style="background: #ffd700; color: #000;">GOAT</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">총 1장</span>
+                            <span class="stat-val" style="color: #ffd700;">0.1%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-badge" style="background: #ff007f; color: #fff;">SUR</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">총 3장</span>
+                            <span class="stat-val" style="color: #ff007f;">1.4%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-badge" style="background: #e53e3e; color: #fff;">UR</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">총 4장</span>
+                            <span class="stat-val" style="color: #e53e3e;">3.5%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-badge" style="background: #ed8936; color: #fff;">SSR</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">총 5장</span>
+                            <span class="stat-val" style="color: #ed8936;">5.0%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-badge" style="background: #d69e2e; color: #fff;">SR</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">총 7장</span>
+                            <span class="stat-val" style="color: #d69e2e;">10.0%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-badge" style="background: #6b46c1; color: #fff;">RR</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">총 10장</span>
+                            <span class="stat-val" style="color: #6b46c1;">15.0%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-badge" style="background: #3182ce; color: #fff;">R</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">총 20장</span>
+                            <span class="stat-val" style="color: #3182ce;">25.0%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-badge" style="background: #718096; color: #fff;">C</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">총 30장</span>
+                            <span class="stat-val" style="color: #cbd5e0;">40.0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card Inventory Section -->
+        <section class="glass-card" id="inventory-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                <h3 style="font-size: 1.8rem; display: flex; align-items: center; gap: 0.8rem;">🎒 민선 카드 인벤토리 <span style="font-size: 1rem; color: var(--primary);" id="inventory-progress">0 / 80 수집됨</span></h3>
+                <button class="btn btn-outline" id="btn-reset-inventory" style="padding: 0.4rem 1.2rem; font-size: 0.8rem;">수집 데이터 초기화</button>
+            </div>
+            <div class="inventory-grid" id="inventory-grid">
+                <!-- Rendered dynamically in script.js -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 민선이 놀리기 위원회. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

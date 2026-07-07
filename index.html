@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>민선이 놀리기 공식 포트폴리오 🦆</title>
+    <meta name="description" content="민선이를 가장 체계적이고 화려하게 놀리기 위한 공식 포트폴리오 웹사이트입니다.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="site-logo">MINSEON ROAST 🦆</a>
+            <nav>
+                <ul>
+                    <li class="active"><a href="index.html">홈</a></li>
+                    <li><a href="short.html">1. 키</a></li>
+                    <li><a href="lips.html">2. 입술</a></li>
+                    <li><a href="duck.html">3. 오리</a></li>
+                    <li><a href="pororo.html">4. 뽀로로</a></li>
+                    <li><a href="fool.html">5. 바보</a></li>
+                    <li><a href="minigame.html">미니게임</a></li>
+                    <li><a href="#" onclick="checkAdminPassword(); return false;" title="관리자">⚙️</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero glass-card">
+            <h1>민선이 놀리기<br><span class="highlight">공식 포트폴리오</span></h1>
+            <p>이 웹사이트는 오직 <span class="highlight-accent">민선이</span>를 합법적이고 체계적이며 시각적으로 경이롭게 놀리기 위해 디자인된 스페셜 포트폴리오입니다. 준비되셨다면 아래 메뉴를 눌러 가차없이 놀려보세요!</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+                <a href="short.html" class="btn btn-primary" id="btn-start">놀리기 시작하기</a>
+                <a href="minigame.html" class="btn btn-accent" id="btn-game-direct">🎰 킹받는 카드 뽑기</a>
+                <a href="fool.html" class="btn btn-outline" id="btn-fool-direct">바보 인증서 바로가기</a>
+            </div>
+        </section>
+
+        <section class="glass-card">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2rem;">오늘의 놀림 컬렉션</h2>
+            <div class="grid-cards">
+                <div class="card">
+                    <div class="card-num">01</div>
+                    <h3>키가 작다고 놀린다</h3>
+                    <p>그녀의 키는 성장판이 정지된 것이 아니라, 지구의 중력을 너무 강하게 사랑한 탓에 형성된 높이입니다. 실시간 키 비교 시뮬레이터를 확인해보세요.</p>
+                    <a href="short.html" class="card-link" id="link-short">시뮬레이터 구동</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-num">02</div>
+                    <h3>입술이 도톰도톰 놀린다</h3>
+                    <p>빨대 3개는 거뜬히 꽂히며, 겨울철에도 마르지 않는 두께감! 클릭할 때마다 자라나는 극대화 돋보기 기능이 내장되어 있습니다.</p>
+                    <a href="lips.html" class="card-link" id="link-lips">입술 키우기</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-num">03</div>
+                    <h3>오리 같다고 놀린다</h3>
+                    <p>사람인지 오리인지 헷갈리신다구요? 고품질 Web Audio API 기술로 구현한 오리 사운드 효과와 비교표를 통해 오리설을 규명합니다.</p>
+                    <a href="duck.html" class="card-link" id="link-duck">꽥꽥 사운드 테스트</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-num">04</div>
+                    <h3>뽀로로 닮았다고 놀린다</h3>
+                    <p>안경만 얹으면 펭귄으로 변하는 마법의 싱크로율! 미디어를 통해 증명된 '넙떠기 뽀로로' 실사 사진과 헬멧 가상 착용을 즐겨보세요.</p>
+                    <a href="pororo.html" class="card-link" id="link-pororo">안경 씌우기</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-num">05</div>
+                    <h3>바보라고 놀린다</h3>
+                    <p>도망치는 버튼을 피해 스스로 바보임을 자백하는 궁극의 피지컬 미니게임. 영광스러운 공식 바보 인증서를 수여받으세요.</p>
+                    <a href="fool.html" class="card-link" id="link-fool">바보 테스트 개시</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-num">06</div>
+                    <h3>킹받는 민선 카드 뽑기</h3>
+                    <p>80종의 고화질 킹받는 민선 수집형 카드 게임! C부터 최고 등급 GOAT까지 한정판 카드를 직접 뽑아 획득하세요.</p>
+                    <a href="minigame.html" class="card-link" id="link-minigame">카드 뽑기 개시</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 민선이 놀리기 위원회. All rights reserved. 본 웹사이트는 친근한 우정을 바탕으로 제작된 비상업적 유희용 페이지입니다.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

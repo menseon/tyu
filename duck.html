@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오리 같다고 놀린다 | 민선이 놀리기 포트폴리오 🦆</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .compare-table th, .compare-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .compare-table th {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .compare-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="site-logo">MINSEON ROAST 🦆</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">홈</a></li>
+                    <li><a href="short.html">1. 키</a></li>
+                    <li><a href="lips.html">2. 입술</a></li>
+                    <li class="active"><a href="duck.html">3. 오리</a></li>
+                    <li><a href="pororo.html">4. 뽀로로</a></li>
+                    <li><a href="fool.html">5. 바보</a></li>
+                    <li><a href="minigame.html">미니게임</a></li>
+                    <li><a href="#" onclick="checkAdminPassword(); return false;" title="관리자">⚙️</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-title">
+            <h2>03. 오리 같다고 놀린다</h2>
+            <p>유전학적으로 입증된 오리와의 99% 싱크로율 조사 보고서.</p>
+        </div>
+
+        <section class="glass-card">
+            <div class="feature-container">
+                <div class="feature-visual" style="flex-direction: column;">
+                    <div class="duck-toy" id="duckToy">🦆</div>
+                    <div style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">▲ 오리를 클릭해 소리를 들어보세요! (사운드 켜기 필수)</div>
+                </div>
+
+                <div class="feature-info">
+                    <h3>인류 진화의 미스터리: 꽥꽥이 설</h3>
+                    <p>아래 공식 비교 분석 표를 통해 민선이가 사실 오리과 조류의 후손이라는 고증을 명백히 파헤칩니다.</p>
+                    
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>비교 항목</th>
+                                <th>🦆 진짜 오리</th>
+                                <th>🤪 민선이</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>주요 울음소리</td>
+                                <td>꽥꽥-!</td>
+                                <td>악-! (화날 때)</td>
+                            </tr>
+                            <tr>
+                                <td>부리 두께</td>
+                                <td>도톰함</td>
+                                <td>매우 도톰함 (💋 참고)</td>
+                            </tr>
+                            <tr>
+                                <td>걸음걸이</td>
+                                <td>뒤뚱뒤뚱</td>
+                                <td>위아래로 들썩들썩</td>
+                            </tr>
+                            <tr>
+                                <td>물 위 비행</td>
+                                <td>가능함</td>
+                                <td>불가능 (허우적거림)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div style="margin-top: 1.5rem;">
+                        <a href="pororo.html" class="btn btn-primary" id="btn-next-pororo">다음: 뽀로로 놀리러 가기</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 민선이 놀리기 위원회. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

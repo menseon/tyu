@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 통제실 | 민선이 놀리기 포트폴리오 ⚙️</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .admin-tab-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .admin-tab-btn.active, .admin-tab-btn:hover {
+            background: rgba(0, 242, 254, 0.08);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+        }
+        .admin-panel-content {
+            display: none;
+        }
+        .admin-panel-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .admin-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .admin-input-group label {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+        .admin-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: white;
+            padding: 0.8rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .admin-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+        .odds-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+        .odds-table th, .odds-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .odds-table th {
+            color: var(--primary);
+        }
+        .odds-sum-box {
+            font-size: 1.2rem;
+            font-weight: 800;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .odds-sum-box.valid {
+            background: rgba(0, 255, 102, 0.1);
+            border: 1px solid #00ff66;
+            color: #00ff66;
+        }
+        .odds-sum-box.invalid {
+            background: rgba(255, 0, 127, 0.1);
+            border: 1px solid #ff007f;
+            color: #ff007f;
+        }
+        
+        /* Auth Lock screen */
+        #auth-lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-dark);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Card Table style */
+        .cards-edit-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .cards-edit-table th, .cards-edit-table td {
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+        .cards-edit-table th {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--primary);
+        }
+        .cards-edit-table td input, .cards-edit-table td textarea {
+            width: 100%;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+        .cards-edit-table td input:focus, .cards-edit-table td textarea:focus {
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Authorization Lock Screen -->
+    <div id="auth-lock-screen">
+        <div class="glass-card" style="max-width: 400px; width: 90%; text-align: center;">
+            <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--accent);">⚙️ 통제실 접근 잠금</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">관리자 비밀번호를 입력하여 권한을 인증하세요.</p>
+            <div class="admin-input-group">
+                <input type="password" id="auth-password-input" class="admin-input" placeholder="비밀번호 입력..." style="text-align: center;">
+            </div>
+            <button class="btn btn-primary" id="btn-auth-submit" style="width: 100%;">보안 접속</button>
+            <p id="auth-error-msg" style="color: var(--accent); margin-top: 1rem; font-size: 0.85rem; display: none;">비밀번호가 올바르지 않습니다.</p>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="site-logo">MINSEON ROAST ⚙️</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">홈</a></li>
+                    <li><a href="short.html">1. 키</a></li>
+                    <li><a href="lips.html">2. 입술</a></li>
+                    <li><a href="duck.html">3. 오리</a></li>
+                    <li><a href="pororo.html">4. 뽀로로</a></li>
+                    <li><a href="fool.html">5. 바보</a></li>
+                    <li><a href="minigame.html">미니게임</a></li>
+                    <li class="active"><a href="#" onclick="checkAdminPassword(); return false;">⚙️</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="admin-main-panel" style="display: none;">
+        <div class="page-title">
+            <h2>⚙️ 관리자 통제실 (Admin Console)</h2>
+            <p>민선이 놀리기 웹사이트의 핵심 설정 및 가차 확률, 수집 카드를 실시간으로 해킹하고 조작합니다.</p>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab-btn active" data-target="panel-odds">확률 조작 (Odds Editor)</button>
+            <button class="admin-tab-btn" data-target="panel-cards">카드 데이터 조작 (Cards Database)</button>
+            <button class="admin-tab-btn" data-target="panel-global">기존 페이지 설정 (Teasing Configs)</button>
+        </div>
+
+        <!-- Panel 1: Odds -->
+        <div class="admin-panel-content active" id="panel-odds">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--primary);">🎰 가차 등별 확률 조정</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">각 등급의 뽑기 확률을 퍼센트(%) 단위로 직접 변경합니다. 전체 확률의 총합이 반드시 <strong>100%</strong>가 되어야 저장할 수 있습니다.</p>
+                
+                <div class="odds-sum-box valid" id="odds-sum-display">합계: 100% (저장 가능)</div>
+                
+                <table class="odds-table">
+                    <thead>
+                        <tr>
+                            <th>등급 (Grade)</th>
+                            <th>수량</th>
+                            <th>현재 설정 확률 (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="stat-badge" style="background: #ffd700; color: #000;">GOAT</span></td>
+                            <td>1장</td>
+                            <td><input type="number" step="0.01" class="admin-input odds-input" id="odds-GOAT" style="width: 120px;" value="0.1"></td>
+                        </tr>
+                        <tr>
+                            <td><span class="stat-badge" style="background: #ff007f; color: #fff;">SUR</span></td>
+                            <td>3장</td>
+                            <td><input type="number" step="0.01" class="admin-input odds-input" id="odds-SUR" style="width: 120px;" value="1.4"></td>
+                        </tr>
+                        <tr>
+                            <td><span class="stat-badge" style="background: #e53e3e; color: #fff;">UR</span></td>
+                            <td>4장</td>
+                            <td><input type="number" step="0.01" class="admin-input odds-input" id="odds-UR" style="width: 120px;" value="3.5"></td>
+                        </tr>
+                        <tr>
+                            <td><span class="stat-badge" style="background: #ed8936; color: #fff;">SSR</span></td>
+                            <td>5장</td>
+                            <td><input type="number" step="0.01" class="admin-input odds-input" id="odds-SSR" style="width: 120px;" value="5.0"></td>
+                        </tr>
+                        <tr>
+                            <td><span class="stat-badge" style="background: #d69e2e; color: #fff;">SR</span></td>
+                            <td>7장</td>
+                            <td><input type="number" step="0.01" class="admin-input odds-input" id="odds-SR" style="width: 120px;" value="10.0"></td>
+                        </tr>
+                        <tr>
+                            <td><span class="stat-badge" style="background: #6b46c1; color: #fff;">RR</span></td>
+                            <td>10장</td>
+                            <td><input type="number" step="0.01" class="admin-input odds-input" id="odds-RR" style="width: 120px;" value="15.0"></td>
+                        </tr>
+                        <tr>
+                            <td><span class="stat-badge" style="background: #3182ce; color: #fff;">R</span></td>
+                            <td>20장</td>
+                            <td><input type="number" step="0.01" class="admin-input odds-input" id="odds-R" style="width: 120px;" value="25.0"></td>
+                        </tr>
+                        <tr>
+                            <td><span class="stat-badge" style="background: #718096; color: #fff;">C</span></td>
+                            <td>30장</td>
+                            <td><input type="number" step="0.01" class="admin-input odds-input" id="odds-C" style="width: 120px;" value="40.0"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" id="btn-save-odds">확률 설정 적용</button>
+                    <button class="btn btn-outline" id="btn-reset-odds">기본 확률로 환원</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 2: Cards Database -->
+        <div class="admin-panel-content" id="panel-cards">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1.0rem; color: var(--primary);">📝 수집형 카드 이름/글/사진 수정</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">특정 등급을 선택하면 해당하는 모든 카드가 아래 테이블에 로드됩니다. 카드명, 아이콘(이모지), 상세 설명 글을 마음대로 편집하고 저장하여 커스터마이징하세요.</p>
+                
+                <div class="admin-input-group" style="max-width: 250px;">
+                    <label for="select-edit-grade">수정할 카드 등급 선택</label>
+                    <select id="select-edit-grade" class="admin-input">
+                        <option value="C">C (Common)</option>
+                        <option value="R">R (Rare)</option>
+                        <option value="RR">RR (Double Rare)</option>
+                        <option value="SR">SR (Super Rare)</option>
+                        <option value="SSR">SSR (Specially Super Rare)</option>
+                        <option value="UR">UR (Ultra Rare)</option>
+                        <option value="SUR">SUR (Super Ultra Rare)</option>
+                        <option value="GOAT">GOAT (Ultimate)</option>
+                    </select>
+                </div>
+
+                <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+                    <table class="cards-edit-table" id="cards-edit-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">카드 ID</th>
+                                <th style="width: 15%;">아이콘 (Emoji)</th>
+                                <th style="width: 30%;">카드 타이틀</th>
+                                <th style="width: 45%;">설명 내용 (Text)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cards-edit-tbody">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" id="btn-save-cards">변경된 카드정보 저장</button>
+                    <button class="btn btn-outline" id="btn-reset-cards">카드정보 전체 초기화</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 3: Global Contents Config -->
+        <div class="admin-panel-content" id="panel-global">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--primary);">🌐 기존 놀림 페이지 콘텐츠 수정</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">각 페이지에 노출되는 수치 제한이나 텍스트를 손쉽게 변경합니다.</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div class="admin-input-group">
+                        <label for="config-height-limit">📏 키작녀 페이지: 최대 제한 키 (cm)</label>
+                        <input type="number" id="config-height-limit" class="admin-input" value="150">
+                        <small style="color: var(--text-muted);">현재 150. 이 수치를 넘기면 에러 문구가 발생하며 슬라이더가 멈춥니다.</small>
+                    </div>
+
+                    <div class="admin-input-group">
+                        <label for="config-duck-pitch">🦆 오리 페이지: 꽥 소리 기준 음고 (Hz)</label>
+                        <input type="number" id="config-duck-pitch" class="admin-input" value="320">
+                        <small style="color: var(--text-muted);">오리를 누를 때 발생하는 주파수 피치입니다. (기본 320)</small>
+                    </div>
+
+                    <div class="admin-input-group">
+                        <label for="config-pororo-img">📷 뽀로로 페이지: 사진 소스 경로</label>
+                        <input type="text" id="config-pororo-img" class="admin-input" value="image/넙떠기 뽀로로.jpeg">
+                        <small style="color: var(--text-muted);">로컬 컴퓨터에 있는 이미지 파일의 경로입니다.</small>
+                    </div>
+
+                    <div class="admin-input-group">
+                        <label for="config-cert-text">🧠 바보 페이지: 인증서 내용 본문</label>
+                        <textarea id="config-cert-text" class="admin-input" style="height: 100px; resize: none;">위 사람은 평소 뽀로로와 오리를 빼닮아 지능 지수(IQ) 2.5를 기록하였으며, 자발적인 테스트를 통해 본인이 공식 바보임을 만천하에 증명하였으므로 이 인증서를 수여합니다.</textarea>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" id="btn-save-global">콘텐츠 설정 저장</button>
+                    <button class="btn btn-outline" id="btn-reset-global">기본값으로 재설정</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 민선이 놀리기 위원회. All rights reserved. 관리인 통제 패널.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Inline code specifically for admin panel dashboard behavior
+        document.addEventListener('DOMContentLoaded', () => {
+            const authLock = document.getElementById('auth-lock-screen');
+            const passwordInput = document.getElementById('auth-password-input');
+            const authSubmit = document.getElementById('btn-auth-submit');
+            const authError = document.getElementById('auth-error-msg');
+            const adminMain = document.getElementById('admin-main-panel');
+
+            // 1. Password check
+            const checkAuth = () => {
+                if (sessionStorage.getItem('admin_auth') === 'true') {
+                    authLock.style.display = 'none';
+                    adminMain.style.display = 'block';
+                    loadOdds();
+                    loadGlobalConfigs();
+                    loadCardsTable();
+                }
+            };
+
+            authSubmit.addEventListener('click', () => {
+                if (passwordInput.value === '0927') {
+                    sessionStorage.setItem('admin_auth', 'true');
+                    checkAuth();
+                } else {
+                    authError.style.display = 'block';
+                }
+            });
+
+            passwordInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    authSubmit.click();
+                }
+            });
+
+            checkAuth(); // Run initial auth check
+
+            // 2. Tab Navigation
+            const tabButtons = document.querySelectorAll('.admin-tab-btn');
+            const panels = document.querySelectorAll('.admin-panel-content');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    panels.forEach(p => p.classList.remove('active'));
+
+                    btn.classList.add('active');
+                    const target = document.getElementById(btn.dataset.target);
+                    if (target) target.classList.add('active');
+                });
+            });
+
+            // -----------------------------------------
+            // Tab 1: Odds Management
+            // -----------------------------------------
+            const oddsInputs = document.querySelectorAll('.odds-input');
+            const oddsSumDisplay = document.getElementById('odds-sum-display');
+            const btnSaveOdds = document.getElementById('btn-save-odds');
+            const btnResetOdds = document.getElementById('btn-reset-odds');
+
+            const calculateOddsSum = () => {
+                let sum = 0;
+                oddsInputs.forEach(input => {
+                    sum += parseFloat(input.value || 0);
+                });
+                // Fix precision issue
+                sum = Math.round(sum * 100) / 100;
+
+                oddsSumDisplay.innerText = `합계: ${sum}% ` + (sum === 100 ? '(저장 가능)' : '(확률의 총합은 100이어야 합니다)');
+                
+                if (sum === 100) {
+                    oddsSumDisplay.className = 'odds-sum-box valid';
+                    btnSaveOdds.removeAttribute('disabled');
+                } else {
+                    oddsSumDisplay.className = 'odds-sum-box invalid';
+                    btnSaveOdds.setAttribute('disabled', 'true');
+                }
+            };
+
+            oddsInputs.forEach(input => {
+                input.addEventListener('input', calculateOddsSum);
+            });
+
+            function loadOdds() {
+                const storedOdds = JSON.parse(localStorage.getItem('gacha_odds'));
+                if (storedOdds) {
+                    Object.keys(storedOdds).forEach(grade => {
+                        const input = document.getElementById(`odds-${grade}`);
+                        if (input) input.value = storedOdds[grade];
+                    });
+                }
+                calculateOddsSum();
+            }
+
+            btnSaveOdds.addEventListener('click', () => {
+                const odds = {};
+                oddsInputs.forEach(input => {
+                    const grade = input.id.replace('odds-', '');
+                    odds[grade] = parseFloat(input.value || 0);
+                });
+
+                localStorage.setItem('gacha_odds', JSON.stringify(odds));
+                alert('확률이 성공적으로 저장되었습니다! 미니게임 페이지에 즉시 적용됩니다.');
+                // Broadcast change if open in other tabs
+                window.dispatchEvent(new Event('storage'));
+            });
+
+            btnResetOdds.addEventListener('click', () => {
+                if (confirm('기본 확률(C:40, R:25, RR:15, SR:10, SSR:5, UR:3.5, SUR:1.4, GOAT:0.1)로 되돌리시겠습니까?')) {
+                    localStorage.removeItem('gacha_odds');
+                    // Reset inputs visually
+                    const defaultOdds = { C: 40, R: 25, RR: 15, SR: 10, SSR: 5, UR: 3.5, SUR: 1.4, GOAT: 0.1 };
+                    Object.keys(defaultOdds).forEach(grade => {
+                        const input = document.getElementById(`odds-${grade}`);
+                        if (input) input.value = defaultOdds[grade];
+                    });
+                    calculateOddsSum();
+                    alert('기본 확률로 복구되었습니다.');
+                }
+            });
+
+            // -----------------------------------------
+            // Tab 2: Cards Database Management
+            // -----------------------------------------
+            const selectEditGrade = document.getElementById('select-edit-grade');
+            const cardsTableTbody = document.getElementById('cards-edit-tbody');
+            const btnSaveCards = document.getElementById('btn-save-cards');
+            const btnResetCards = document.getElementById('btn-reset-cards');
+
+            selectEditGrade.addEventListener('change', loadCardsTable);
+
+            // Access main script cards database
+            function getOriginalCards() {
+                // Since cardDatabase is built in script.js, we can extract from local storage
+                // or fall back to script.js database by requesting it. 
+                // We'll read the database generated dynamically or fallback to script.js storage
+                const storedCustom = JSON.parse(localStorage.getItem('custom_cards'));
+                return storedCustom || null;
+            }
+
+            function loadCardsTable() {
+                const grade = selectEditGrade.value;
+                cardsTableTbody.innerHTML = '<tr><td colspan="4" style="text-align: center;">로딩 중...</td></tr>';
+                
+                // Let's defer loading to let script.js load the original database
+                // We can query script.js data or build it if script.js database has already run.
+                // We can inspect the global cardDatabase in script.js by calling a mock draw or we can just fetch it.
+                // Actually, let's trigger a custom event or read from local storage custom cards.
+                // To bridge this cleanly, script.js stores the current active card list in localStorage under 'active_cards' on load.
+                // Let's load from 'active_cards'.
+                setTimeout(() => {
+                    const activeCards = JSON.parse(localStorage.getItem('active_cards'));
+                    if (!activeCards || !activeCards[grade]) {
+                        cardsTableTbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--accent);">카드를 불러올 수 없습니다. 미니게임 페이지를 먼저 한 번 방문해주세요!</td></tr>';
+                        return;
+                    }
+
+                    cardsTableTbody.innerHTML = '';
+                    activeCards[grade].forEach(card => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${card.id}</td>
+                            <td><input type="text" value="${card.art}" class="card-art-input" data-id="${card.id}" style="text-align: center; font-size: 1.25rem;"></td>
+                            <td><input type="text" value="${card.name}" class="card-name-input" data-id="${card.id}"></td>
+                            <td><textarea class="card-desc-input" data-id="${card.id}" style="height: 60px; resize: none;">${card.desc}</textarea></td>
+                        `;
+                        cardsTableTbody.appendChild(tr);
+                    });
+                }, 100);
+            }
+
+            btnSaveCards.addEventListener('click', () => {
+                const activeCards = JSON.parse(localStorage.getItem('active_cards')) || {};
+                const grade = selectEditGrade.value;
+
+                if (!activeCards[grade]) return;
+
+                // Collect values from table inputs
+                const arts = document.querySelectorAll('.card-art-input');
+                const names = document.querySelectorAll('.card-name-input');
+                const descs = document.querySelectorAll('.card-desc-input');
+
+                // Load custom cards from localStorage or empty
+                const customCards = JSON.parse(localStorage.getItem('custom_cards')) || {};
+                customCards[grade] = customCards[grade] || [];
+
+                activeCards[grade].forEach((card, idx) => {
+                    const targetId = card.id;
+                    const artVal = Array.from(arts).find(i => i.dataset.id === targetId).value;
+                    const nameVal = Array.from(names).find(i => i.dataset.id === targetId).value;
+                    const descVal = Array.from(descs).find(i => i.dataset.id === targetId).value;
+
+                    // Update local copy
+                    card.art = artVal;
+                    card.name = nameVal;
+                    card.desc = descVal;
+
+                    // Save in custom cards list
+                    const existingCustomIdx = customCards[grade].findIndex(c => c.id === targetId);
+                    if (existingCustomIdx >= 0) {
+                        customCards[grade][existingCustomIdx] = { id: targetId, art: artVal, name: nameVal, desc: descVal };
+                    } else {
+                        customCards[grade].push({ id: targetId, art: artVal, name: nameVal, desc: descVal });
+                    }
+                });
+
+                // Update active cards and custom cards storage
+                localStorage.setItem('active_cards', JSON.stringify(activeCards));
+                localStorage.setItem('custom_cards', JSON.stringify(customCards));
+
+                alert('해당 등급의 카드 정보가 성공적으로 업데이트되었습니다! 가차 뽑기 및 인벤토리에 실시간 적용됩니다.');
+                loadCardsTable();
+            });
+
+            btnResetCards.addEventListener('click', () => {
+                if (confirm('모든 카드 정보를 초기값으로 복구하시겠습니까? (커스텀 데이터가 영구 삭제됩니다)')) {
+                    localStorage.removeItem('custom_cards');
+                    localStorage.removeItem('active_cards');
+                    alert('카드 정보가 초기화되었습니다. 미니게임 페이지를 리로드하면 기본값으로 복구됩니다.');
+                    window.location.reload();
+                }
+            });
+
+            // -----------------------------------------
+            // Tab 3: Global Teasing Configs
+            // -----------------------------------------
+            const configHeight = document.getElementById('config-height-limit');
+            const configDuckPitch = document.getElementById('config-duck-pitch');
+            const configPororoImg = document.getElementById('config-pororo-img');
+            const configCertText = document.getElementById('config-cert-text');
+            
+            const btnSaveGlobal = document.getElementById('btn-save-global');
+            const btnResetGlobal = document.getElementById('btn-reset-global');
+
+            function loadGlobalConfigs() {
+                const configs = JSON.parse(localStorage.getItem('global_configs')) || {
+                    heightLimit: 150,
+                    duckPitch: 320,
+                    pororoImg: "image/넙떠기 뽀로로.jpeg",
+                    certText: "위 사람은 평소 뽀로로와 오리를 빼닮아 지능 지수(IQ) 2.5를 기록하였으며, 자발적인 테스트를 통해 본인이 공식 바보임을 만천하에 증명하였으므로 이 인증서를 수여합니다."
+                };
+
+                configHeight.value = configs.heightLimit;
+                configDuckPitch.value = configs.duckPitch;
+                configPororoImg.value = configs.pororoImg;
+                configCertText.value = configs.certText;
+            }
+
+            btnSaveGlobal.addEventListener('click', () => {
+                const configs = {
+                    heightLimit: parseInt(configHeight.value || 150),
+                    duckPitch: parseInt(configDuckPitch.value || 320),
+                    pororoImg: configPororoImg.value || "image/넙떠기 뽀로로.jpeg",
+                    certText: configCertText.value
+                };
+
+                localStorage.setItem('global_configs', JSON.stringify(configs));
+                alert('놀림 페이지 설정 정보가 성공적으로 적용되었습니다!');
+            });
+
+            btnResetGlobal.addEventListener('click', () => {
+                if (confirm('기존 페이지 설정들을 처음 기본값으로 돌리시겠습니까?')) {
+                    localStorage.removeItem('global_configs');
+                    loadGlobalConfigs();
+                    alert('기본 설정으로 되돌아왔습니다.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
